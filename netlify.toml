@@ -1,0 +1,15 @@
+# Optional Netlify config
+# Just drag the whole folder to netlify.com – this file is not required
+
+[build]
+  publish = "."
+
+# Uncomment if you later add a build step
+# command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
