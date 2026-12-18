@@ -10,12 +10,14 @@
   <meta property="og:title" content="Jack Lumber Band | Canadiana Rock n' Roots" />
   <meta property="og:description" content="Calgary Canadiana rock, covers & live band karaoke (Band-aoke). Book for weddings, corporate, Stampede & more." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://thejacklumberband.com/band-booth.jpg" />
+  <meta property="og:image:alt" content="Jack Lumber Band in matching red plaid shirts in a diner booth" />
   <meta property="og:locale" content="en_CA" />
-  <meta property="og:image" content="https://thejacklumberband.com/images/band-booth.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #1a0f0a;
@@ -25,10 +27,13 @@
       --red-dark: #9a1830;
       --cream: #f5e6d3;
       --cream-muted: #d4c4b0;
+      --wood: #8b5a2b;
+      --plaid-red: #8b1a1a;
       --border: rgba(245, 230, 211, 0.12);
       --radius: 12px;
       --shadow: 0 8px 32px rgba(0,0,0,0.4);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -38,172 +43,397 @@
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
+
+    /* Subtle wood/plaid texture */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       background:
-        repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(139,26,26,0.03) 40px, rgba(139,26,26,0.03) 42px),
-        repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(139,26,26,0.03) 40px, rgba(139,26,26,0.03) 42px);
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 40px,
+          rgba(139, 26, 26, 0.03) 40px,
+          rgba(139, 26, 26, 0.03) 42px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 40px,
+          rgba(139, 26, 26, 0.03) 40px,
+          rgba(139, 26, 26, 0.03) 42px
+        );
       pointer-events: none;
       z-index: 0;
     }
+
     a { color: var(--cream); text-decoration: none; }
     a:hover { color: #fff; }
-    .container { width: min(920px, 92vw); margin: 0 auto; position: relative; z-index: 1; }
+
+    .container {
+      width: min(920px, 92vw);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
     header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(26,15,10,0.92); backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(26, 15, 10, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0.85rem 0; gap: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+      gap: 1rem;
     }
     .logo {
-      font-family: "Bebas Neue", sans-serif; font-size: 1.55rem;
-      letter-spacing: 0.04em; color: var(--cream); line-height: 1;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      line-height: 1;
     }
     .logo span { color: var(--red); }
-    nav { display: flex; gap: 1.25rem; font-size: 0.9rem; font-weight: 600; }
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
     nav a { opacity: 0.85; transition: opacity 0.15s; }
     nav a:hover { opacity: 1; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-      background: var(--red); color: #fff !important; font-weight: 700; font-size: 0.9rem;
-      padding: 0.65rem 1.25rem; border-radius: 999px; border: none; cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: var(--red);
+      color: #fff !important;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
       transition: background 0.15s, transform 0.1s;
     }
     .btn:hover { background: var(--red-dark); transform: translateY(-1px); }
     .btn-outline {
-      background: transparent; border: 1.5px solid var(--cream-muted); color: var(--cream) !important;
+      background: transparent;
+      border: 1.5px solid var(--cream-muted);
+      color: var(--cream) !important;
     }
     .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
-    .hero { padding: 3.5rem 0 3rem; text-align: center; }
+
+    /* Hero */
+    .hero {
+      padding: 3.5rem 0 3rem;
+      text-align: center;
+    }
     .hero-tag {
-      display: inline-block; font-size: 0.75rem; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); margin-bottom: 0.75rem;
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.75rem;
     }
     .hero h1 {
-      font-family: "Bebas Neue", sans-serif; font-size: clamp(2.8rem, 9vw, 4.5rem);
-      letter-spacing: 0.03em; line-height: 0.95; margin-bottom: 0.6rem;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(2.8rem, 9vw, 4.5rem);
+      letter-spacing: 0.03em;
+      line-height: 0.95;
+      margin-bottom: 0.6rem;
     }
     .hero h1 span { color: var(--red); }
     .hero-sub {
-      font-size: 1.15rem; color: var(--cream-muted); max-width: 28rem; margin: 0 auto 1.75rem;
+      font-size: 1.15rem;
+      color: var(--cream-muted);
+      max-width: 28rem;
+      margin: 0 auto 1.75rem;
     }
+    .hero-photo { margin: 0 auto 2rem; max-width: 920px; }
+    .hero-photo img { display:block; width:100%; height:auto; border-radius: var(--radius); border:1px solid var(--border); box-shadow: var(--shadow); }
     .hero-ctas {
-      display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-bottom: 2.5rem;
     }
-    .hero-photo {
-      margin: 0 auto 2.25rem; max-width: 720px; border-radius: var(--radius);
-      overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow);
-    }
-    .hero-photo img { display: block; width: 100%; height: auto; }
+
+    /* Music player strip */
     .player-strip {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 1.25rem 1.5rem; display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: space-between; gap: 1rem; box-shadow: var(--shadow);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow);
     }
     .player-label {
-      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--cream-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cream-muted);
     }
-    .player-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .player-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
     .player-links a {
-      font-size: 0.85rem; font-weight: 600; padding: 0.4rem 0.9rem; border-radius: 999px;
-      background: var(--bg-elevated); border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
     }
     .player-links a:hover { background: var(--red); border-color: var(--red); }
-    section { padding: 3rem 0; }
+
+    /* Sections */
+    section {
+      padding: 3rem 0;
+    }
     section + section { border-top: 1px solid var(--border); }
     .section-label {
-      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--red); margin-bottom: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.5rem;
     }
     h2 {
-      font-family: "Bebas Neue", sans-serif; font-size: clamp(1.9rem, 5vw, 2.6rem);
-      letter-spacing: 0.03em; margin-bottom: 1rem;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(1.9rem, 5vw, 2.6rem);
+      letter-spacing: 0.03em;
+      margin-bottom: 1rem;
     }
-    .lead { color: var(--cream-muted); max-width: 36rem; margin-bottom: 1.75rem; }
+    .lead {
+      color: var(--cream-muted);
+      max-width: 36rem;
+      margin-bottom: 1.75rem;
+    }
+
+    /* Cards grid */
     .grid-2 {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
     }
     .card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 1.5rem; transition: border-color 0.15s;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: border-color 0.15s;
     }
-    .card:hover { border-color: rgba(196,30,58,0.4); }
+    .card:hover { border-color: rgba(196, 30, 58, 0.4); }
     .card h3 {
-      font-family: "Bebas Neue", sans-serif; font-size: 1.45rem; letter-spacing: 0.03em; margin-bottom: 0.5rem;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.5rem;
     }
     .card p { color: var(--cream-muted); font-size: 0.95rem; }
+
+    /* Band-aoke highlight */
     .bandyoki {
       background: linear-gradient(135deg, var(--bg-card) 0%, #3a1818 100%);
-      border: 1px solid rgba(196,30,58,0.35); border-radius: var(--radius);
-      padding: 1.75rem; margin-top: 1.5rem; position: relative; overflow: hidden;
+      border: 1px solid rgba(196, 30, 58, 0.35);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-top: 1.5rem;
+      position: relative;
+      overflow: hidden;
     }
     .bandyoki::before {
-      content: "BAND-AOKE"; position: absolute; right: -0.5rem; top: 50%;
-      transform: translateY(-50%) rotate(-12deg); font-family: "Bebas Neue", sans-serif;
-      font-size: 4.5rem; color: rgba(196,30,58,0.12); pointer-events: none; letter-spacing: 0.05em;
+      content: "BAND-AOKE";
+      position: absolute;
+      right: -0.5rem;
+      top: 50%;
+      transform: translateY(-50%) rotate(-12deg);
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 4.5rem;
+      color: rgba(196, 30, 58, 0.12);
+      pointer-events: none;
+      letter-spacing: 0.05em;
     }
     .bandyoki h3 {
-      font-family: "Bebas Neue", sans-serif; font-size: 1.7rem; color: var(--red); margin-bottom: 0.6rem;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.7rem;
+      color: var(--red);
+      margin-bottom: 0.6rem;
     }
     .bandyoki p { color: var(--cream-muted); max-width: 34rem; position: relative; }
-    .venues { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-    .venue-pill {
-      font-size: 0.8rem; font-weight: 600; padding: 0.35rem 0.85rem;
-      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 999px; color: var(--cream-muted);
+
+    /* Venues */
+    .venues {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
     }
+    .venue-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--cream-muted);
+    }
+
+    /* Video embeds */
     .video-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
     }
     .video-wrap {
-      position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
-      border-radius: var(--radius); background: #000; border: 1px solid var(--border);
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: #000;
+      border: 1px solid var(--border);
     }
-    .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .video-wrap iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+
+    /* Members */
     .members {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-top: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
     }
     .member {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 1rem; text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      text-align: center;
     }
-    .member strong { display: block; font-size: 0.95rem; margin-bottom: 0.15rem; }
-    .member span { font-size: 0.8rem; color: var(--cream-muted); }
+    .member strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 0.15rem;
+    }
+    .member span {
+      font-size: 0.8rem;
+      color: var(--cream-muted);
+    }
+
+    /* Book form */
     .book-section {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 2rem; box-shadow: var(--shadow);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
     }
-    .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .book-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
     @media (max-width: 640px) {
       .book-grid { grid-template-columns: 1fr; }
       nav { display: none; }
     }
-    form { display: flex; flex-direction: column; gap: 0.85rem; }
-    label { font-size: 0.8rem; font-weight: 600; color: var(--cream-muted); }
-    input, textarea, select {
-      width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
-      padding: 0.7rem 0.9rem; color: var(--cream); font-family: inherit; font-size: 0.95rem;
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
     }
-    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--red); }
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--cream-muted);
+    }
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--red);
+    }
     textarea { min-height: 110px; resize: vertical; }
-    .contact-info { display: flex; flex-direction: column; gap: 1rem; justify-content: center; }
-    .contact-item { display: flex; flex-direction: column; gap: 0.15rem; }
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
     .contact-item strong { font-size: 0.85rem; color: var(--cream-muted); }
-    .contact-item a, .contact-item span { font-size: 1.1rem; font-weight: 600; }
+    .contact-item a, .contact-item span {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    /* Footer */
     footer {
-      padding: 2.5rem 0 2rem; border-top: 1px solid var(--border);
-      text-align: center; color: var(--cream-muted); font-size: 0.85rem;
+      padding: 2.5rem 0 2rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--cream-muted);
+      font-size: 0.85rem;
     }
     footer .logo { margin-bottom: 0.5rem; display: inline-block; }
-    .footer-links { display: flex; justify-content: center; gap: 1.25rem; margin: 1rem 0; }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      margin: 1rem 0;
+    }
+
+    /* Utility */
     .mt-1 { margin-top: 0.75rem; }
     .hidden-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-    .disclaimer { font-size: 0.8rem; color: var(--cream-muted); opacity: 0.8; margin-top: 0.75rem; }
+    .form-success { color: var(--cream); font-weight: 600; opacity: 1; }
+    .form-error { color: #ff8a9b; opacity: 1; }
+    .btn[disabled] { opacity: 0.6; cursor: wait; transform: none; }
+    .disclaimer {
+      font-size: 0.8rem;
+      color: var(--cream-muted);
+      opacity: 0.8;
+      margin-top: 0.75rem;
+    }
   </style>
 </head>
 <body>
@@ -221,21 +451,21 @@
   </header>
 
   <main>
+    <!-- Hero -->
     <section class="hero">
       <div class="container">
         <div class="hero-tag">Calgary · Canadiana Rock n' Roots</div>
         <h1>JACK <span>LUMBER</span> BAND</h1>
         <p class="hero-sub">
-          Originals, deep covers, and live-band karaoke (we call it Band-aoke).
+          Originals, covers, and live-band karaoke (we call it Band-aoke).
           Built for bars, weddings, corporate, Stampede, and the occasional funeral that needs a little more soul.
         </p>
+        <figure class="hero-photo">
+          <img src="/band-booth.jpg" alt="Jack Lumber Band in matching red plaid shirts, sitting in a diner booth with coffee mugs and drumsticks on the table" width="1500" height="1001" fetchpriority="high" />
+        </figure>
         <div class="hero-ctas">
           <a href="#book" class="btn">Book Us</a>
           <a href="#music" class="btn btn-outline">Hear the Music</a>
-        </div>
-
-        <div class="hero-photo">
-          <img src="images/band-booth.jpg" alt="Jack Lumber Band – five members in red plaid at a booth" width="1200" height="800" loading="eager" />
         </div>
 
         <div class="player-strip">
@@ -252,14 +482,16 @@
       </div>
     </section>
 
+    <!-- Music / Originals -->
     <section id="music">
       <div class="container">
         <div class="section-label">Originals</div>
         <h2>Canadiana Rock n' Roots</h2>
         <p class="lead">
-          Thoughtfully crafted rock and roots from a crew of open-minded musicians.
+          Thoughtfully crafted rock and roots from a crew of open-minded musicians. 
           The sound we call Canadiana — equal parts grit, melody, and Alberta attitude.
         </p>
+
         <div class="video-grid">
           <div class="video-wrap">
             <iframe src="https://www.youtube.com/embed/46e7V6MfBZI" title="Wormhole" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
@@ -272,19 +504,21 @@
       </div>
     </section>
 
+    <!-- Covers & Band-aoke -->
     <section id="covers">
       <div class="container">
         <div class="section-label">Not just originals</div>
         <h2>Covers and Live Band Karaoke</h2>
         <p class="lead">
-          We keep a deep well of covers across Canadian blues-rock, classic rock, jazz-leaning numbers, and whatever the night needs.
+          We keep a deep well of covers across Canadian blues-rock, classic rock, jazz-leaning numbers, and whatever the night needs. 
           This is only a sample of the catalogue — we learn more all the time.
         </p>
+
         <div class="grid-2">
           <div class="card">
             <h3>Cover Catalogue</h3>
             <p>
-              Blues-rock, classic rock, Canadian favourites, and deep cuts.
+              Blues-rock, classic rock, Canadian favourites, and deep cuts. 
               Think live-band energy, not a jukebox. We play the songs people actually want to hear and sing along to.
             </p>
             <p class="disclaimer mt-1">List is illustrative — ask us what we know for your event.</p>
@@ -304,6 +538,7 @@
             </div>
           </div>
         </div>
+
         <div class="bandyoki">
           <h3>Band-aoke — Live Band Karaoke</h3>
           <p>
@@ -317,6 +552,7 @@
       </div>
     </section>
 
+    <!-- About / Members -->
     <section id="about">
       <div class="container">
         <div class="section-label">The crew</div>
@@ -349,17 +585,19 @@
       </div>
     </section>
 
+    <!-- Book Us -->
     <section id="book">
       <div class="container">
         <div class="section-label">Next step</div>
         <h2>Book the Band</h2>
         <p class="lead">
-          Weddings, corporate, private parties, Stampede, bar residencies, live-band karaoke nights.
+          Weddings, corporate, private parties, Stampede, bar residencies, live-band karaoke nights. 
           Tell us the date, the vibe, and roughly what you need — we’ll get back to you fast.
         </p>
+
         <div class="book-section">
           <div class="book-grid">
-            <form name="booking" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thank-you">
+            <form action="/thank-you.html" id="booking-form" method="POST" name="booking" data-netlify="true" netlify-honeypot="bot-field">
               <input type="hidden" name="form-name" value="booking" />
               <input type="hidden" name="subject" value="New booking request – Jack Lumber Band" />
               <p class="hidden-field"><label>Don’t fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
@@ -388,16 +626,29 @@
                 </select>
               </div>
               <div>
-                <label for="message">Details (date, location, vibe)</label>
-                <textarea id="message" name="message" placeholder="Date, venue, expected size, originals vs covers, Band-aoke interest…"></textarea>
+                <label for="event-date">Event date</label>
+                <input type="date" id="event-date" name="event-date" required />
+              </div>
+              <div>
+                <label for="location">Location / venue</label>
+                <input type="text" id="location" name="location" placeholder="Venue, city" />
+              </div>
+              <div>
+                <label for="guests">Expected guests</label>
+                <input type="number" id="guests" name="guests" min="1" inputmode="numeric" placeholder="100" />
+              </div>
+              <div>
+                <label for="message">Details (vibe, set length, Band-aoke)</label>
+                <textarea id="message" name="message" placeholder="Vibe, set length, originals vs covers, Band-aoke interest…" required></textarea>
               </div>
               <button type="submit" class="btn" style="width:100%;margin-top:0.25rem;">Send Booking Request</button>
-              <p class="disclaimer">Prefer text or call? Use the number on the right.</p>
+              <p class="disclaimer" id="form-status" role="status" aria-live="polite">Prefer text or call? Call/text <a href="tel:+14038611473">(403) 861-1473</a> or email <a href="mailto:jacklumberband@gmail.com">jacklumberband@gmail.com</a>.</p>
             </form>
+
             <div class="contact-info">
               <div class="contact-item">
                 <strong>Phone</strong>
-                <a href="tel:+14038611473">(403) 861-1473</a>
+                <a href="tel:+14038611473">Call/text (403) 861-1473</a>
               </div>
               <div class="contact-item">
                 <strong>Email</strong>
@@ -433,5 +684,36 @@
       <p style="margin-top:1.25rem;opacity:0.7;">© 2026 Jack Lumber Band. All rights reserved.</p>
     </div>
   </footer>
+  <script>
+    (function () {
+      var form = document.getElementById("booking-form");
+      var status = document.getElementById("form-status");
+      if (!form || !window.fetch) return;
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = "Sending…";
+        fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(new FormData(form)).toString()
+        })
+          .then(function (res) {
+            if (!res.ok) throw new Error("Request failed");
+            form.reset();
+            status.className = "disclaimer form-success";
+            status.textContent = "Thanks! Your booking request is in — we’ll be in touch soon.";
+            btn.textContent = "Request Sent ✓";
+          })
+          .catch(function () {
+            status.className = "disclaimer form-error";
+            status.innerHTML = 'Something went wrong. Please call/text <a href="tel:+14038611473">(403) 861-1473</a> or email <a href="mailto:jacklumberband@gmail.com">jacklumberband@gmail.com</a>.';
+            btn.disabled = false;
+            btn.textContent = "Send Booking Request";
+          });
+      });
+    })();
+  </script>
 </body>
 </html>
